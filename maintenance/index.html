@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1a1915" />
+    <title>Tibet417 | Back soon</title>
+    <!-- Temporary maintenance page. While vercel.json points outputDirectory at
+         this folder, every page URL on the site serves this file instead of the
+         shop. Self-contained on purpose: no bundle, no web font, no images. To
+         bring the shop back, revert the commit that added this folder. -->
+    <style>
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px;
+        background: #faf9f7;
+        color: #1a1a1a;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        text-align: center;
+      }
+      main { width: 100%; max-width: 440px; }
+      .brand {
+        margin: 0 0 32px;
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 28px;
+        letter-spacing: 0.04em;
+      }
+      .rule { width: 48px; height: 1px; margin: 0 auto 32px; background: #c9c3bb; }
+      h1 { margin: 0 0 16px; font-size: clamp(20px, 5vw, 24px); font-weight: 500; line-height: 1.3; }
+      p { margin: 0 0 12px; color: #6f6a64; line-height: 1.6; font-size: 16px; }
+      .langs { margin-top: 40px; font-size: 13px; }
+      .langs button {
+        margin: 0 4px;
+        padding: 6px 8px;
+        border: 0;
+        background: none;
+        color: #8a8580;
+        font: inherit;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .langs button[aria-pressed='true'] { color: #1a1a1a; text-decoration: underline; text-underline-offset: 4px; }
+      @media (prefers-color-scheme: dark) {
+        body { background: #1a1915; color: #f2efea; }
+        p { color: #b3ada6; }
+        .rule { background: #4a463f; }
+        .langs button { color: #8a8580; }
+        .langs button[aria-pressed='true'] { color: #f2efea; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand">Tibet417</div>
+      <div class="rule"></div>
+      <h1 id="title">We'll be back soon</h1>
+      <p id="text">Our website is temporarily unavailable while we carry out some maintenance.</p>
+      <p id="thanks">Thank you for your patience. Please check back shortly.</p>
+      <div class="langs" id="langs">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="de">DE</button>
+        <button type="button" data-lang="fr">FR</button>
+        <button type="button" data-lang="it">IT</button>
+      </div>
+    </main>
+    <script>
+      var copy = {
+        en: [
+          "We'll be back soon",
+          'Our website is temporarily unavailable while we carry out some maintenance.',
+          'Thank you for your patience. Please check back shortly.',
+        ],
+        de: [
+          'Wir sind bald wieder für Sie da',
+          'Unsere Website ist wegen Wartungsarbeiten vorübergehend nicht erreichbar.',
+          'Vielen Dank für Ihre Geduld. Bitte schauen Sie in Kürze wieder vorbei.',
+        ],
+        fr: [
+          'Nous revenons très bientôt',
+          'Notre site est temporairement indisponible pour cause de maintenance.',
+          'Merci de votre patience. Revenez bientôt !',
+        ],
+        it: [
+          'Torniamo presto',
+          'Il nostro sito è temporaneamente non disponibile per lavori di manutenzione.',
+          'Grazie per la pazienza. Torna a trovarci tra poco.',
+        ],
+      }
+      function show(lang) {
+        document.documentElement.lang = lang
+        document.getElementById('title').textContent = copy[lang][0]
+        document.getElementById('text').textContent = copy[lang][1]
+        document.getElementById('thanks').textContent = copy[lang][2]
+        var buttons = document.querySelectorAll('#langs button')
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].setAttribute('aria-pressed', buttons[i].getAttribute('data-lang') === lang ? 'true' : 'false')
+        }
+      }
+      // Shop URLs carry the language (/de/...); otherwise use the browser's.
+      var lang = location.pathname.split('/')[1]
+      if (!copy[lang]) lang = (navigator.language || 'en').slice(0, 2).toLowerCase()
+      if (!copy[lang]) lang = 'en'
+      show(lang)
+      document.getElementById('langs').addEventListener('click', function (e) {
+        var l = e.target.getAttribute && e.target.getAttribute('data-lang')
+        if (l && copy[l]) show(l)
+      })
+    </script>
+  </body>
+</html>
