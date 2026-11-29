@@ -1,7 +1,4 @@
 {
-  "framework": null,
-  "buildCommand": "echo Maintenance mode: serving maintenance/index.html",
-  "outputDirectory": "maintenance",
   "trailingSlash": false,
   "redirects": [
     {
@@ -88,7 +85,7 @@
   "rewrites": [
     {
       "source": "/((?!.*\\.[a-zA-Z0-9]+$).*)",
-      "destination": "/index.html"
+      "destination": "/app.html"
     }
   ],
   "headers": [
