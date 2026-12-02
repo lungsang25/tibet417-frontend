@@ -19,7 +19,7 @@
  * deleted on activate.
  */
 
-const VERSION = 'v1'
+const VERSION = 'v2'
 const PRECACHE = `tibet417-precache-${VERSION}`
 const ASSETS = `tibet417-assets-${VERSION}`
 const PAGES = `tibet417-pages-${VERSION}`
