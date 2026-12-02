@@ -15,7 +15,7 @@ import { saveLang } from '../utils/languagePreference'
  * <Routes> in App.jsx, so there is no :lang route param in scope here. Same
  * reasoning as `useLocalizedNavigation.jsx`.
  */
-const LanguageSwitcher = ({ className = '' }) => {
+const LanguageSwitcher = ({ className = '', buttonClassName = 'text-gray-700' }) => {
   const { t, i18n } = useTranslation()
   const lang = i18n.language
   const location = useLocation()
@@ -46,7 +46,7 @@ const LanguageSwitcher = ({ className = '' }) => {
         onClick={() => setOpen((v) => !v)}
         aria-label='Change language'
         aria-expanded={open}
-        className='text-xs tracking-wide uppercase text-gray-700 cursor-pointer'
+        className={`text-xs tracking-wide uppercase cursor-pointer ${buttonClassName}`}
       >
         {lang}
       </button>

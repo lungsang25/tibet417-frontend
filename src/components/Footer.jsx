@@ -45,13 +45,14 @@ const Footer = () => {
 
         <div>
             <p className='text-xl font-medium mb-5'>{t('getInTouch.heading')}</p>
-            {/* Below sm (mobile) the phone/email are replaced by social icons;
-                from sm up the footer is unchanged. */}
-            <SocialLinks className='sm:hidden' />
+            {/* Below sm (mobile) only the social icons show; from sm up the
+                phone/email are listed with the social icons beneath them. */}
             <ul className='hidden sm:flex flex-col gap-1 text-stone'>
                 {business.telephone && <li>{business.telephone}</li>}
                 <li><a href={`mailto:${business.email}`}>{business.email}</a></li>
             </ul>
+            {/* flex-wrap: the 1fr column can be narrower than four icons. */}
+            <SocialLinks className='flex-wrap sm:mt-4' />
         </div>
 
       </div>

@@ -11,6 +11,9 @@ export default {
         paper: '#FAF9F7',
         stone: '#8A8580',
         line: '#E5E2DD',
+        // Sampled from the gold lettering in assets/logo.png so the header
+        // accents match the logo sitting on the black bar.
+        gold: '#DFAE4E',
       },
       fontFamily: {
         sans: ['Outfit', 'system-ui', '-apple-system', 'sans-serif'],

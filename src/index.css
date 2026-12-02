@@ -6,6 +6,21 @@ a.active hr{
     display: block;
 }
 
+/* Header nav: gold underline that grows from the centre on hover and stays
+   full width on the active page. */
+.header-link hr{
+    display: block;
+    width: 0;
+    transition: width 300ms cubic-bezier(0.22,1,0.36,1);
+}
+.header-link:hover hr,
+.header-link.active hr{
+    width: 100%;
+}
+.header-link.active{
+    color: #fff;
+}
+
 *{
     font-family: 'Outfit', system-ui, -apple-system, sans-serif;
 }

@@ -59,60 +59,54 @@ const Navbar = () => {
     }, [showProfileMenu]);
 
   return (
-    <div className='sticky top-0 z-40 bg-paper flex items-center justify-between py-5 font-medium'>
-      
-      <Link to='/'><img src={assets.logo} className='w-36' alt='Tibet417 — Tibetan and Himalayan fashion' /></Link>
+    // Full-bleed black bar: the negative margins cancel App.jsx's page
+    // padding (keep the two in sync) and the matching padding puts the
+    // content back on the page grid. No backdrop-filter here — it would
+    // become the containing block for the fixed mobile panel below.
+    <header className='sticky top-0 z-40 -mx-4 sm:-mx-[5vw] md:-mx-[7vw] lg:-mx-[9vw] px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw] bg-black text-white shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)]'>
+    <div className='flex items-center justify-between py-4 font-medium'>
+
+      <Link to='/' className='shrink-0 transition-opacity duration-base hover:opacity-90'><img src={assets.logo} className='w-36 sm:w-40' alt='Tibet417 — Tibetan and Himalayan fashion' /></Link>
 
       {/* The primary nav is the strongest internal-link signal Google has for
           which pages matter. The category links are here so the crawlable
           category URLs are reachable from every page, not just the footer. */}
       <nav aria-label='Primary'>
-      <ul className='hidden sm:flex gap-5 text-sm text-stone'>
-
-        <NavLink to='/' className='flex flex-col items-center gap-1'>
-            <p>{t('common:nav.home')}</p>
-            <hr className='w-2/4 border-none h-[1.5px] bg-stone hidden' />
-        </NavLink>
-        <NavLink to='/collection' className='flex flex-col items-center gap-1'>
-            <p>{t('common:nav.collection')}</p>
-            <hr className='w-2/4 border-none h-[1.5px] bg-stone hidden' />
-        </NavLink>
-        <NavLink to='/collection/men' className='flex flex-col items-center gap-1'>
-            <p>{t('common:nav.men')}</p>
-            <hr className='w-2/4 border-none h-[1.5px] bg-stone hidden' />
-        </NavLink>
-        <NavLink to='/collection/women' className='flex flex-col items-center gap-1'>
-            <p>{t('common:nav.women')}</p>
-            <hr className='w-2/4 border-none h-[1.5px] bg-stone hidden' />
-        </NavLink>
-        <NavLink to='/about' className='flex flex-col items-center gap-1'>
-            <p>{t('common:nav.about')}</p>
-            <hr className='w-2/4 border-none h-[1.5px] bg-stone hidden' />
-        </NavLink>
-        <NavLink to='/contact' className='flex flex-col items-center gap-1'>
-            <p>{t('common:nav.contact')}</p>
-            <hr className='w-2/4 border-none h-[1.5px] bg-stone hidden' />
-        </NavLink>
-
+      <ul className='hidden sm:flex gap-6 lg:gap-9 text-xs uppercase tracking-label text-white/70'>
+        {[
+            ['/', 'home'],
+            ['/collection', 'collection'],
+            ['/collection/men', 'men'],
+            ['/collection/women', 'women'],
+            ['/about', 'about'],
+            ['/contact', 'contact'],
+        ].map(([to, key]) => (
+            <li key={to}>
+                <NavLink to={to} end className='header-link flex flex-col items-center gap-1.5 transition-colors duration-base hover:text-white'>
+                    <p>{t(`common:nav.${key}`)}</p>
+                    <hr className='border-none h-px bg-gold' />
+                </NavLink>
+            </li>
+        ))}
       </ul>
       </nav>
 
       <div className='flex items-center gap-6'>
-            <LanguageSwitcher className='hidden sm:block' />
+            <LanguageSwitcher className='hidden sm:block' buttonClassName='text-white/70 hover:text-gold transition-colors duration-base' />
 
             <IconButton
                 onClick={()=> { setShowSearch(true); navigate('/collection') }}
                 icon={assets.search_icon}
                 label={t('common:nav.searchLabel')}
-                iconClassName='w-5'
+                iconClassName='w-5 invert opacity-80 transition-opacity duration-base hover:opacity-100'
             />
 
-            <Link to='/cart' className='relative' aria-label={t('common:nav.cartWithCount', { count: getCartCount() })}>
-                <img src={assets.cart_icon} className='w-5 min-w-5' alt="" />
+            <Link to='/cart' className='relative group' aria-label={t('common:nav.cartWithCount', { count: getCartCount() })}>
+                <img src={assets.cart_icon} className='w-5 min-w-5 invert opacity-80 transition-opacity duration-base group-hover:opacity-100' alt="" />
                 {/* Re-keying on the count replays fade-up as a little "pop" each
                     time an item is added, reusing the existing keyframe rather
                     than introducing a dedicated badge animation. */}
-                <p key={getCartCount()} aria-hidden='true' className='absolute right-[-5px] bottom-[-5px] w-4 text-center leading-4 bg-ink text-paper aspect-square rounded-full text-[8px] animate-fade-up'>{getCartCount()}</p>
+                <p key={getCartCount()} aria-hidden='true' className='absolute right-[-5px] bottom-[-5px] w-4 text-center leading-4 bg-gold text-black font-semibold aspect-square rounded-full text-[8px] animate-fade-up'>{getCartCount()}</p>
             </Link>
 
             {/* Profile Menu Icon (3 lines) - Hidden on mobile */}
@@ -124,11 +118,11 @@ const Navbar = () => {
                     aria-haspopup='menu'
                     aria-expanded={token ? showProfileMenu : undefined}
                     aria-label={t('common:profileMenu.myProfile')}
-                    className='flex flex-col gap-1 cursor-pointer bg-transparent border-0 p-0'
+                    className='group flex flex-col gap-1 cursor-pointer bg-transparent border-0 p-0'
                 >
-                    <div className='w-5 h-0.5 bg-ink'></div>
-                    <div className='w-5 h-0.5 bg-ink'></div>
-                    <div className='w-5 h-0.5 bg-ink'></div>
+                    <div className='w-5 h-0.5 bg-white/80 transition-colors duration-base group-hover:bg-gold'></div>
+                    <div className='w-5 h-0.5 bg-white/80 transition-colors duration-base group-hover:bg-gold'></div>
+                    <div className='w-5 h-0.5 bg-white/80 transition-colors duration-base group-hover:bg-gold'></div>
                 </button>
 
                 {/* Dropdown Menu */}
@@ -149,7 +143,7 @@ const Navbar = () => {
                 onClick={()=>setVisible(true)}
                 icon={assets.menu_icon}
                 label={t('common:nav.openMenu')}
-                iconClassName='w-5'
+                iconClassName='w-5 invert'
                 className='sm:hidden'
                 aria-expanded={visible}
             />
@@ -195,6 +189,9 @@ const Navbar = () => {
         </div>
 
     </div>
+    {/* Hairline gold rule under the bar, fading out at both ends. */}
+    <div aria-hidden='true' className='h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent' />
+    </header>
   )
 }
 
