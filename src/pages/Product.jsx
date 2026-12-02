@@ -193,7 +193,7 @@ const Product = () => {
           </div>
           <button onClick={handleAddToCart} className='hidden sm:inline-block bg-ink text-paper px-8 py-3 text-sm active:bg-stone'>{t('common:actions.addToCart')}</button>
           <hr className='mt-8 sm:w-4/5' />
-          {/* Claims here must match the GTC: 10 calendar days of withdrawal
+          {/* Claims here must match the GTC: 14 calendar days of withdrawal
               (clause 8), delivery within Switzerland, prices net in CHF. The
               previous copy promised cash on delivery, which is not an offered
               payment method, and a 7-day return window the GTC do not grant. */}
