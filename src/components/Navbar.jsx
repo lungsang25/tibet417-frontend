@@ -63,7 +63,7 @@ const Navbar = () => {
     // padding (keep the two in sync) and the matching padding puts the
     // content back on the page grid. No backdrop-filter here — it would
     // become the containing block for the fixed mobile panel below.
-    <header className='sticky top-0 z-40 -mx-4 sm:-mx-[5vw] md:-mx-[7vw] lg:-mx-[9vw] px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw] bg-black text-white shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)]'>
+    <header className='sticky top-0 z-40 -mx-4 sm:-mx-[5vw] md:-mx-[7vw] lg:-mx-[9vw] px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw] bg-[#131210] text-white shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)]'>
     <div className='flex items-center justify-between py-4 font-medium'>
 
       <Link to='/' className='shrink-0 transition-opacity duration-base hover:opacity-90'><img src={assets.logo} className='w-36 sm:w-40' alt='Tibet417 — Tibetan and Himalayan fashion' /></Link>
