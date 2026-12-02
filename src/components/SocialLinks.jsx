@@ -41,7 +41,8 @@ const socialIcons = {
 }
 
 // Row of brand-coloured social icons, fed by socialLinks in src/config/site.js.
-const SocialLinks = ({ className = '' }) => (
+// iconClassName sets each icon's size (the footer shrinks them on desktop).
+const SocialLinks = ({ className = '', iconClassName = 'h-10 w-10' }) => (
   <>
     {/* Shared gradient for the Instagram mark. */}
     <svg width='0' height='0' className='absolute' aria-hidden='true' focusable='false'>
@@ -67,7 +68,7 @@ const SocialLinks = ({ className = '' }) => (
           rel={url ? 'noopener noreferrer' : undefined}
           aria-label={name}
           title={name}
-          className='block h-10 w-10 transition-transform hover:scale-110 focus-visible:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 rounded-full'
+          className={`block ${iconClassName} transition-transform hover:scale-110 focus-visible:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 rounded-full`}
         >
           <svg
             xmlns='http://www.w3.org/2000/svg'

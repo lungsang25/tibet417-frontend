@@ -72,7 +72,7 @@ const Navbar = () => {
           which pages matter. The category links are here so the crawlable
           category URLs are reachable from every page, not just the footer. */}
       <nav aria-label='Primary'>
-      <ul className='hidden md:flex gap-5 lg:gap-7 xl:gap-9 text-xs uppercase tracking-wide xl:tracking-label text-white/70'>
+      <ul className='hidden md:flex gap-5 lg:gap-7 xl:gap-9 text-[13px] lg:text-sm uppercase tracking-wide xl:tracking-label text-white/70'>
         {[
             ['/', 'home'],
             ['/collection', 'collection'],
@@ -92,17 +92,17 @@ const Navbar = () => {
       </nav>
 
       <div className='flex shrink-0 items-center gap-6'>
-            <LanguageSwitcher className='hidden md:block' buttonClassName='text-white/70 hover:text-gold transition-colors duration-base' />
+            <LanguageSwitcher className='hidden md:block' buttonClassName='lg:text-sm text-white/70 hover:text-gold transition-colors duration-base' />
 
             <IconButton
                 onClick={()=> { setShowSearch(true); navigate('/collection') }}
                 icon={assets.search_icon}
                 label={t('common:nav.searchLabel')}
-                iconClassName='w-5 invert opacity-80 transition-opacity duration-base hover:opacity-100'
+                iconClassName='w-5 lg:w-6 invert opacity-80 transition-opacity duration-base hover:opacity-100'
             />
 
             <Link to='/cart' className='relative group' aria-label={t('common:nav.cartWithCount', { count: getCartCount() })}>
-                <img src={assets.cart_icon} className='w-5 min-w-5 invert opacity-80 transition-opacity duration-base group-hover:opacity-100' alt="" />
+                <img src={assets.cart_icon} className='w-5 min-w-5 lg:w-6 lg:min-w-6 invert opacity-80 transition-opacity duration-base group-hover:opacity-100' alt="" />
                 {/* Re-keying on the count replays fade-up as a little "pop" each
                     time an item is added, reusing the existing keyframe rather
                     than introducing a dedicated badge animation. */}
@@ -120,9 +120,9 @@ const Navbar = () => {
                     aria-label={t('common:profileMenu.myProfile')}
                     className='group flex flex-col gap-1 cursor-pointer bg-transparent border-0 p-0'
                 >
-                    <div className='w-5 h-0.5 bg-white/80 transition-colors duration-base group-hover:bg-gold'></div>
-                    <div className='w-5 h-0.5 bg-white/80 transition-colors duration-base group-hover:bg-gold'></div>
-                    <div className='w-5 h-0.5 bg-white/80 transition-colors duration-base group-hover:bg-gold'></div>
+                    <div className='w-5 lg:w-6 h-0.5 bg-white/80 transition-colors duration-base group-hover:bg-gold'></div>
+                    <div className='w-5 lg:w-6 h-0.5 bg-white/80 transition-colors duration-base group-hover:bg-gold'></div>
+                    <div className='w-5 lg:w-6 h-0.5 bg-white/80 transition-colors duration-base group-hover:bg-gold'></div>
                 </button>
 
                 {/* Dropdown Menu */}

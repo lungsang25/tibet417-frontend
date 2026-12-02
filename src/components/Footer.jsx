@@ -51,8 +51,9 @@ const Footer = () => {
                 {business.telephone && <li>{business.telephone}</li>}
                 <li><a href={`mailto:${business.email}`}>{business.email}</a></li>
             </ul>
-            {/* flex-wrap: the 1fr column can be narrower than four icons. */}
-            <SocialLinks className='flex-wrap sm:mt-4' />
+            {/* From sm up the column is narrow, so the icons shrink to 28px
+                to keep all four on one row (about as wide as the email). */}
+            <SocialLinks className='sm:mt-4 sm:gap-2' iconClassName='h-10 w-10 sm:h-7 sm:w-7' />
         </div>
 
       </div>
