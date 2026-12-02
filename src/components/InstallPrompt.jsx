@@ -119,7 +119,7 @@ const InstallPrompt = () => {
       aria-label={t('install.title')}
       className='fixed inset-x-3 bottom-3 z-40 flex items-start gap-3 rounded-lg bg-ink p-4 text-white shadow-modal sm:hidden'
     >
-      <img src='/favicon-96x96.png' alt='' width='40' height='40' className='h-10 w-10 shrink-0 rounded-md' />
+      <img src='/web-app-manifest-192x192.png' alt='' width='40' height='40' className='h-10 w-10 shrink-0 rounded-md' />
       <div className='flex-1 text-sm'>
         <p className='font-medium'>{t('install.title')}</p>
         <p className='mt-0.5 text-white/70'>
