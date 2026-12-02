@@ -63,16 +63,16 @@ const Navbar = () => {
     // padding (keep the two in sync) and the matching padding puts the
     // content back on the page grid. No backdrop-filter here — it would
     // become the containing block for the fixed mobile panel below.
-    <header className='sticky top-0 z-40 -mx-4 sm:-mx-[5vw] md:-mx-[7vw] lg:-mx-[9vw] px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw] bg-[#131210] text-white shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)]'>
-    <div className='flex items-center justify-between py-4 font-medium'>
+    <header className='sticky top-0 z-40 -mx-4 sm:-mx-[5vw] md:-mx-[7vw] lg:-mx-[9vw] px-4 sm:px-[3vw] md:px-[4vw] lg:px-[5vw] bg-[#131210] text-white shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)]'>
+    <div className='flex items-center justify-between gap-4 py-4 font-medium'>
 
-      <Link to='/' className='shrink-0 transition-opacity duration-base hover:opacity-90'><img src={assets.logo} className='w-44 sm:w-52' alt='Tibet417 — Tibetan and Himalayan fashion' /></Link>
+      <Link to='/' className='shrink-0 transition-opacity duration-base hover:opacity-90'><img src={assets.logo} className='w-44 md:w-40 lg:w-52' alt='Tibet417 — Tibetan and Himalayan fashion' /></Link>
 
       {/* The primary nav is the strongest internal-link signal Google has for
           which pages matter. The category links are here so the crawlable
           category URLs are reachable from every page, not just the footer. */}
       <nav aria-label='Primary'>
-      <ul className='hidden sm:flex gap-6 lg:gap-9 text-xs uppercase tracking-label text-white/70'>
+      <ul className='hidden md:flex gap-5 lg:gap-7 xl:gap-9 text-xs uppercase tracking-wide xl:tracking-label text-white/70'>
         {[
             ['/', 'home'],
             ['/collection', 'collection'],
@@ -91,8 +91,8 @@ const Navbar = () => {
       </ul>
       </nav>
 
-      <div className='flex items-center gap-6'>
-            <LanguageSwitcher className='hidden sm:block' buttonClassName='text-white/70 hover:text-gold transition-colors duration-base' />
+      <div className='flex shrink-0 items-center gap-6'>
+            <LanguageSwitcher className='hidden md:block' buttonClassName='text-white/70 hover:text-gold transition-colors duration-base' />
 
             <IconButton
                 onClick={()=> { setShowSearch(true); navigate('/collection') }}
@@ -110,7 +110,7 @@ const Navbar = () => {
             </Link>
 
             {/* Profile Menu Icon (3 lines) - Hidden on mobile */}
-            <div className='relative hidden sm:block' ref={profileMenuRef}>
+            <div className='relative hidden md:block' ref={profileMenuRef}>
                 <button
                     type='button'
                     ref={profileButtonRef}
@@ -144,7 +144,7 @@ const Navbar = () => {
                 icon={assets.menu_icon}
                 label={t('common:nav.openMenu')}
                 iconClassName='w-5 invert'
-                className='sm:hidden'
+                className='md:hidden'
                 aria-expanded={visible}
             />
       </div>
