@@ -66,7 +66,7 @@ const Navbar = () => {
     <header className='sticky top-0 z-40 -mx-4 sm:-mx-[5vw] md:-mx-[7vw] lg:-mx-[9vw] px-4 sm:px-[3vw] md:px-[4vw] lg:px-[5vw] bg-[#131210] text-white shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)]'>
     <div className='flex items-center justify-between gap-4 py-4 font-medium'>
 
-      <Link to='/' className='shrink-0 transition-opacity duration-base hover:opacity-90'><img src={assets.logo} className='w-44 md:w-40 lg:w-52' alt='Tibet417 — Tibetan and Himalayan fashion' /></Link>
+      <Link to='/' className='shrink-0 transition-opacity duration-base hover:opacity-90'><img src={assets.logo} className='w-48 -my-0.5 md:w-44 lg:w-60 lg:-my-1'alt='Tibet417 — Tibetan and Himalayan fashion' /></Link>
 
       {/* The primary nav is the strongest internal-link signal Google has for
           which pages matter. The category links are here so the crawlable
