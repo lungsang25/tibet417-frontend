@@ -66,6 +66,15 @@ export const business = {
   representativeName: 'Gyanaktsang',
 }
 
+// Address shown on the Contact page. Deliberately separate from `business`
+// above: that one is the registered seat (Impressum, receipts, JSON-LD,
+// place of jurisdiction in the GTC) and stays in St. Gallen.
+export const contactAddress = {
+  streetAddress: 'Neumühlestrasse 65',
+  postalCode: '8406',
+  addressLocality: 'Winterthur',
+}
+
 // Social accounts shown as icons on the Contact page. An empty url makes the
 // icon inert (visible but not a link) — paste the profile URL in here once an
 // account exists. YouTube has none yet.
