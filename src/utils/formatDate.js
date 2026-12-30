@@ -9,7 +9,7 @@ import { DEFAULT_LANG } from '../config/site'
  * ship an English-only date to a French customer.
  *
  * Swiss regional tags rather than the bare language: the shop ships from
- * St. Gallen, so 'de-CH' (2. September 2026) is right where 'de-DE' is not.
+ * Winterthur, so 'de-CH' (2. September 2026) is right where 'de-DE' is not.
  * Mirrors LOCALE_MAP in config/site.js and the backend's email templates.
  */
 const LOCALE_TAG = { en: 'en-CH', de: 'de-CH', fr: 'fr-CH', it: 'it-CH' }

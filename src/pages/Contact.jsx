@@ -3,15 +3,14 @@ import { useTranslation } from 'react-i18next'
 import Title from '../components/Title'
 import SEO from '../components/SEO'
 import SocialLinks from '../components/SocialLinks'
-import { business, contactAddress } from '../config/site'
+import { business } from '../config/site'
 // Displayed at max-w-[480px]; 480/960 covers 1x/2x at that display size
 // without shipping the full-resolution source (was a 1.1MB PNG).
 import contact_img from '../assets/contact_img.png?w=480;960&format=avif;webp;png&quality=75&as=picture'
 
 const Contact = () => {
   const { t } = useTranslation('contact')
-  const { telephone, email } = business
-  const { streetAddress, postalCode, addressLocality } = contactAddress
+  const { streetAddress, postalCode, addressLocality, telephone, email } = business
   const hasAddress = streetAddress && postalCode && addressLocality
 
   return (
@@ -42,8 +41,7 @@ const Contact = () => {
             Overview for tibet417.com, which is why the site reads as a US
             storefront despite selling exclusively into Switzerland.
 
-            The address now comes from contactAddress in src/config/site.js
-            (not the registered seat in `business`) and is omitted entirely
+            The address now comes from `business` in src/config/site.js and is omitted entirely
             until it is filled in. Showing nothing is correct; showing something
             invented is what created the problem.
           */}

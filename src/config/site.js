@@ -53,9 +53,9 @@ export const hreflangAlternates = (unprefixedPath = '/') => [
 export const business = {
   email: 'tibet417@gmail.com',
   telephone: '+41 78 204 20 16',
-  streetAddress: 'Bahnhofplatz 5',
-  postalCode: '9000',
-  addressLocality: 'St. Gallen',
+  streetAddress: 'Neumühlestrasse 65',
+  postalCode: '8406',
+  addressLocality: 'Winterthur',
   addressCountry: 'CH',
   // Swiss UID (Unternehmens-Identifikationsnummer). The same number suffixed
   // "MWST" is also the VAT registration number — see Impressum.
@@ -64,15 +64,6 @@ export const business = {
   // Personen" section. A person's name, so it is not translated — only the
   // role label (impressum.json's representatives.role) is.
   representativeName: 'Gyanaktsang',
-}
-
-// Address shown on the Contact page. Deliberately separate from `business`
-// above: that one is the registered seat (Impressum, receipts, JSON-LD,
-// place of jurisdiction in the GTC) and stays in St. Gallen.
-export const contactAddress = {
-  streetAddress: 'Neumühlestrasse 65',
-  postalCode: '8406',
-  addressLocality: 'Winterthur',
 }
 
 // Social accounts shown as icons on the Contact page. An empty url makes the
