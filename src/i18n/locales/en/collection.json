@@ -68,8 +68,8 @@
   },
   "sort": {
     "relevant": "Sort by: Relevant",
-    "lowHigh": "Sort by: Low to High",
-    "highLow": "Sort by: High to Low"
+    "lowHigh": "Sort by: Price, Low to High",
+    "highLow": "Sort by: Price, High to Low"
   },
   "headings": {
     "all": "ALL",
