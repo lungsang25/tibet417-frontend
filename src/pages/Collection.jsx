@@ -263,6 +263,10 @@ const Collection = () => {
         <fieldset className={`border border-line pl-5 py-3 my-5 ${showFilter ? '' :'hidden'} sm:block`}>
           <legend className='mb-3 text-sm font-medium px-0'>{t('filters.typeLabel')}</legend>
           <div className='flex flex-col gap-2 text-sm font-light text-stone'>
+            {/* Ticked whenever no type is selected; clicking it clears the type filter */}
+            <label className='flex gap-2 items-center'>
+              <input className='w-3' type="checkbox" checked={subCategory.length === 0} onChange={() => setSubCategory([])}/> {t('filters.allTypes')}
+            </label>
             <label className='flex gap-2 items-center'>
               <input className='w-3' type="checkbox" value={'Topwear'} checked={subCategory.includes('Topwear')} onChange={toggleSubCategory}/> {t('filters.topwear')}
             </label>
