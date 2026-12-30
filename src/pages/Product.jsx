@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'react-toastify'
 import { ShopContext } from '../context/ShopContext';
 import RelatedProducts from '../components/RelatedProducts';
-import { getLargeImage, getMediumImage } from '../utils/imageUtils';
+import ProductThumbnails from '../components/ProductThumbnails';
+import { getLargeImage } from '../utils/imageUtils';
 import SEO from '../components/SEO';
 import { currencyCode, absoluteUrl, siteName } from '../config/site';
 import { LocalizedLink as Link } from '../hooks/useLocalizedNavigation';
@@ -147,28 +148,13 @@ const Product = () => {
       <div className='flex gap-12 sm:gap-12 flex-col sm:flex-row'>
 
         {/*---------- Product Images------------- */}
-        <div className='flex-1 flex flex-col-reverse gap-3 sm:flex-row'>
-          <div className='flex sm:flex-col overflow-x-auto sm:overflow-y-scroll justify-between sm:justify-normal sm:w-[18.7%] w-full'>
-              {
-                productData.image.map((item,index)=>(
-                  <button
-                    type='button'
-                    key={index}
-                    onClick={()=>setImage(item)}
-                    aria-pressed={item === image}
-                    aria-label={t('imgAltView', { name: productData.name, index: index + 1 })}
-                    className='w-[24%] sm:w-full sm:mb-3 flex-shrink-0 cursor-pointer bg-transparent border-0 p-0'
-                  >
-                    <img src={getMediumImage(item)} className={`w-full ${item === image ? 'ring-2 ring-ink' : ''}`} alt='' loading='lazy' />
-                  </button>
-                ))
-              }
-          </div>
-          <div className='w-full sm:w-[80%]'>
-              <button type='button' onClick={() => setLightboxOpen(true)} className='w-full cursor-zoom-in bg-transparent border-0 p-0'>
-                <img className='w-full h-auto' src={getLargeImage(image)} alt={productData.name} />
-              </button>
-          </div>
+        <div className='flex-1 min-w-0 flex flex-col gap-3'>
+          <button type='button' onClick={() => setLightboxOpen(true)} className='w-full cursor-zoom-in bg-transparent border-0 p-0'>
+            <img className='w-full h-auto' src={getLargeImage(image)} alt={productData.name} />
+          </button>
+          {productData.image.length > 1 && (
+            <ProductThumbnails images={productData.image} activeImage={image} onSelect={setImage} name={productData.name} />
+          )}
         </div>
 
         {/* -------- Product Info ---------- */}
