@@ -1,7 +1,6 @@
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useContext, useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'react-toastify'
 import { ShopContext } from '../context/ShopContext';
 import RelatedProducts from '../components/RelatedProducts';
 import ProductThumbnails from '../components/ProductThumbnails';
@@ -20,10 +19,12 @@ const Product = () => {
 
   const { t } = useTranslation('product');
   const { productId } = useParams();
-  const { products, productsLoaded, currency, cartItems, addToCart, updateQuantity, getPriceInfo } = useContext(ShopContext);
+  const { products, productsLoaded, currency, cartItems, addToCart, showAddedToCart, updateQuantity, getPriceInfo } = useContext(ShopContext);
   const [productData, setProductData] = useState(false);
   const [image, setImage] = useState('')
   const [size,setSize] = useState('')
+  const [sizeError, setSizeError] = useState(false)
+  const sizeGroupRef = useRef(null)
   const [quantity, setQuantity] = useState(1)
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const [sizeRecommenderOpen, setSizeRecommenderOpen] = useState(false)
@@ -44,10 +45,12 @@ const Product = () => {
     fetchProductData();
   }, [productId,products])
 
-  // Reset the chosen quantity whenever a visitor lands on a different
-  // product, so it can't carry a stale value from the last PDP visited.
+  // Reset the chosen size and quantity whenever a visitor lands on a different
+  // product, so they can't carry a stale value from the last PDP visited.
   useEffect(() => {
     setQuantity(1)
+    setSize('')
+    setSizeError(false)
   }, [productId])
 
   useEffect(() => {
@@ -65,9 +68,23 @@ const Product = () => {
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [lightboxOpen, productData, image])
 
+  const selectSize = (selectedSize) => {
+    setSize(selectedSize)
+    setSizeError(false)
+  }
+
+  // Bring the visitor to the size buttons: on phones the add-to-cart bar is
+  // sticky, so they may well be off screen when it is tapped.
+  const promptForSize = () => {
+    setSizeError(true)
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    sizeGroupRef.current?.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' })
+    sizeGroupRef.current?.querySelector('button')?.focus({ preventScroll: true })
+  }
+
   const handleAddToCart = async () => {
     if (!size) {
-      addToCart(productData._id, size)
+      promptForSize()
       return
     }
 
@@ -80,7 +97,7 @@ const Product = () => {
     } else {
       await updateQuantity(productData._id, size, existingQty + quantity)
     }
-    toast.success(t('common:actions.addedToCart'))
+    showAddedToCart({ productId: productData._id, size, quantity })
   }
 
   if (!productsLoaded) {
@@ -165,12 +182,21 @@ const Product = () => {
           </p>
           <p className='mt-5 text-stone md:w-4/5'>{productData.description}</p>
           <div className='flex flex-col gap-4 my-8'>
-              <p>{t('selectSize')}</p>
-              <div className='flex gap-2'>
+              <p id='size-label'>{t('selectSize')}</p>
+              <div ref={sizeGroupRef} role='group' aria-labelledby='size-label' aria-describedby={sizeError ? 'size-error' : undefined} className='flex flex-wrap gap-2'>
                 {productData.sizes.map((item,index)=>(
-                  <button onClick={()=>setSize(item)} aria-pressed={item === size} className={`border py-2 px-4 bg-line ${item === size ? 'border-orange-500' : ''}`} key={index}>{item}</button>
+                  <button type='button' onClick={()=>selectSize(item)} aria-pressed={item === size} className={`border py-2 px-4 min-w-11 min-h-11 transition-colors ${item === size ? 'bg-ink text-paper border-ink' : `bg-line hover:border-ink ${sizeError ? 'border-red-700' : ''}`}`} key={index}>{item}</button>
                 ))}
               </div>
+              {sizeError && (
+                <p id='size-error' role='alert' className='flex items-center gap-2 text-sm text-red-700'>
+                  <svg className='h-4 w-4 shrink-0' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' aria-hidden='true'>
+                    <circle cx='12' cy='12' r='9' />
+                    <path d='M12 7.5v5M12 16.25v.01' />
+                  </svg>
+                  {t('sizeRequired')}
+                </p>
+              )}
               <SizeRecommenderButton onClick={() => setSizeRecommenderOpen(true)} />
           </div>
           <div className='flex flex-col gap-2 mb-6'>
@@ -257,7 +283,7 @@ const Product = () => {
         isOpen={sizeRecommenderOpen}
         onClose={() => setSizeRecommenderOpen(false)}
         productData={productData}
-        onSizeSelect={(selectedSize) => setSize(selectedSize)}
+        onSizeSelect={selectSize}
       />
     </div>
   )

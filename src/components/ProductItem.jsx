@@ -14,7 +14,7 @@ const CARD_SIZES = '(min-width: 1024px) 23vw, (min-width: 640px) 30vw, 47vw'
 
 const ProductItem = ({id,image,name,price,priority = false,badge,sizes}) => {
     const { t } = useTranslation();
-    const {currency, addToCart, isInWishlist, addToWishlist, removeFromWishlist, products, getPriceInfo} = useContext(ShopContext);
+    const {currency, addToCart, showAddedToCart, isInWishlist, addToWishlist, removeFromWishlist, products, getPriceInfo} = useContext(ShopContext);
     // Looked up here, by id, so every grid that renders a card (home rails,
     // Collection, Wishlist, LookModal, RelatedProducts) shows the sale without
     // each having to pass it down.
@@ -53,7 +53,7 @@ const ProductItem = ({id,image,name,price,priority = false,badge,sizes}) => {
         setIsAddingToCart(true);
         try {
             await addToCart(id, product.sizes[0]);
-            toast.success(t('common:actions.addedToCart'));
+            showAddedToCart({ productId: id, size: product.sizes[0], quantity: 1 });
         } catch (error) {
             console.error(error);
         } finally {

@@ -37,6 +37,12 @@
     "addToWishlist": "Aggiungi alla lista dei desideri",
     "removeFromWishlist": "Rimuovi dalla lista dei desideri"
   },
+  "addedToCart": {
+    "viewCart": "Vedi carrello",
+    "checkout": "Vai alla cassa",
+    "close": "Chiudi",
+    "details": "Taglia {{size}} · Quantità {{quantity}}"
+  },
   "search": {
     "placeholder": "Cerca",
     "close": "Chiudi la ricerca"

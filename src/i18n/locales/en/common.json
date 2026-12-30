@@ -37,6 +37,12 @@
     "addToWishlist": "Add to wishlist",
     "removeFromWishlist": "Remove from wishlist"
   },
+  "addedToCart": {
+    "viewCart": "View cart",
+    "checkout": "Checkout",
+    "close": "Close",
+    "details": "Size {{size}} · Quantity {{quantity}}"
+  },
   "search": {
     "placeholder": "Search",
     "close": "Close search"
