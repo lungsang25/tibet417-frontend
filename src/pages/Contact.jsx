@@ -34,7 +34,6 @@ const Contact = () => {
           <img className='w-full md:max-w-[480px]' src={contact_img.img.src} alt={t('imgAlt')} loading='lazy' />
         </picture>
         <div className='flex flex-col justify-center items-start gap-6'>
-          <h2 className='font-semibold text-xl text-gray-600'>{t('ourStore')}</h2>
 
           {/*
             This block previously printed Faker.js template data — "54709 Willms
