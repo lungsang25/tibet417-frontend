@@ -57,6 +57,8 @@ const ShopContextProvider = (props) => {
     const [sale, setSale] = useState(null);
     // Settled either way: `sale` alone can't tell "still loading" from "failed".
     const [saleLoaded, setSaleLoaded] = useState(false);
+    // What the "Added to cart" card (AddedToCart.jsx) is showing, or null.
+    const [addedItem, setAddedItem] = useState(null);
     const [wishlist, setWishlist] = useState([]);
     const [token, setToken] = useState('')
     const [authChecked, setAuthChecked] = useState(false)
@@ -105,6 +107,12 @@ const ShopContextProvider = (props) => {
         }
 
     }
+
+    const showAddedToCart = ({ productId, size, quantity }) => {
+        setAddedItem({ productId, size, quantity, addedAt: Date.now() });
+    }
+
+    const hideAddedToCart = () => setAddedItem(null);
 
     const getCartCount = () => {
         let totalCount = 0;
@@ -356,6 +364,7 @@ const ShopContextProvider = (props) => {
         sale, saleLoaded, refreshSale: getSaleData, getPriceInfo,
         search, setSearch, showSearch, setShowSearch,
         cartItems, addToCart,setCartItems,
+        addedItem, showAddedToCart, hideAddedToCart,
         getCartCount, updateQuantity,
         getCartAmount, navigate, backendUrl,
         setToken, token, authChecked,

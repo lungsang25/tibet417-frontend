@@ -1,5 +1,6 @@
 {
   "selectSize": "Choisir la taille",
+  "sizeRequired": "Veuillez choisir une taille",
   "imgAltView": "{{name}} — vue {{index}}",
   "shippingNote": "Expédié en Suisse.",
   "vatNote": "Prix en CHF, TVA suisse incluse.",
