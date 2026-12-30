@@ -26,6 +26,8 @@ import { SALE_SLUG } from '../utils/sale';
 // key resolved from collection.json at render time.
 const CATEGORY_VALUES = { men: 'Men', women: 'Women', kids: 'Kids' }
 const SKELETON_COUNT = 8
+// The sizes the admin can assign to a product, smallest first.
+const SIZES = ['S', 'M', 'L', 'XL', 'XXL']
 
 const Collection = () => {
 
@@ -165,8 +167,16 @@ const Collection = () => {
       case 'high-low':
         result = [...result].sort((a,b)=>(getPriceInfo(b._id, b.price).price - getPriceInfo(a._id, a.price).price));
         break;
-      default:
+      default: {
+        // 'size-M' brings products available in M to the top. The sort is
+        // stable, so both groups otherwise keep their usual order.
+        const size = SIZES.find(value => sortType === `size-${value}`);
+        if (size) {
+          const hasSize = (item) => Number(Boolean(item.sizes?.includes(size)));
+          result = [...result].sort((a,b)=>(hasSize(b) - hasSize(a)));
+        }
         break;
+      }
     }
 
     return result;
@@ -304,6 +314,9 @@ const Collection = () => {
               <option value="relavent">{t('sort.relevant')}</option>
               <option value="low-high">{t('sort.lowHigh')}</option>
               <option value="high-low">{t('sort.highLow')}</option>
+              {SIZES.map(size => (
+                <option key={size} value={`size-${size}`}>{t('sort.size', { size })}</option>
+              ))}
             </select>
         </div>
 

@@ -82,7 +82,8 @@
   "sort": {
     "relevant": "Sortieren: Relevanz",
     "lowHigh": "Sortieren: Preis aufsteigend",
-    "highLow": "Sortieren: Preis absteigend"
+    "highLow": "Sortieren: Preis absteigend",
+    "size": "Sortieren: Größe {{size}}"
   },
   "headings": {
     "all": "ALLE",
