@@ -9,10 +9,15 @@
 // tibet417-admin/src/utils/seasons.js.
 export const SEASON_SLUGS = ['spring', 'summer', 'autumn', 'winter']
 
+// /collection/seasons — everything tagged with at least one season.
+export const ALL_SEASONS_SLUG = 'seasons'
+
 export const isSeasonSlug = (slug) => SEASON_SLUGS.includes(slug)
 
 export const hasSeason = (product, slug) =>
   Array.isArray(product.seasons) && product.seasons.includes(slug)
+
+export const hasAnySeason = (product) => SEASON_SLUGS.some((slug) => hasSeason(product, slug))
 
 // Meteorological seasons for the Northern Hemisphere (the shop sells into
 // Switzerland). Only used to flag which tile is "in season now".

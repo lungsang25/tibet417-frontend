@@ -1,7 +1,6 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
-import { LocalizedLink as Link } from '../hooks/useLocalizedNavigation'
-import Title from './Title'
+import SectionHeader from './SectionHeader'
 import ProductItem from './ProductItem'
 import { getProductBadge } from '../utils/productBadges'
 
@@ -25,7 +24,6 @@ const ProductSection = ({
   count = 4,
   href = '/collection',
   linkLabel,
-  showLink = true,
   loading = false,
 }) => {
   const { t } = useTranslation()
@@ -34,25 +32,7 @@ const ProductSection = ({
 
   return (
     <section className='py-12 sm:py-16'>
-      <div className='flex items-end justify-between gap-6 border-b border-line pb-5'>
-        <div>
-          <div className='text-2xl sm:text-3xl'>
-            <Title text1={text1} text2={text2} />
-          </div>
-          {description && (
-            <p className='max-w-xl text-sm text-stone'>{description}</p>
-          )}
-        </div>
-        {showLink && (
-          <Link
-            to={href}
-            onClick={() => scrollTo(0, 0)}
-            className='shrink-0 whitespace-nowrap text-[11px] uppercase tracking-label text-ink border-b border-ink pb-1 hover:text-stone hover:border-stone transition-colors duration-300'
-          >
-            {linkLabel ?? t('common:actions.viewAll')}
-          </Link>
-        )}
-      </div>
+      <SectionHeader text1={text1} text2={text2} description={description} href={href} linkLabel={linkLabel} />
 
       <div className='mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-10'>
         {loading

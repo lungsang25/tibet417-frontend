@@ -40,7 +40,7 @@ import { fileURLToPath } from 'node:url'
 import puppeteer from 'puppeteer-core'
 import { SUPPORTED_LANGS, DEFAULT_LANG } from '../src/config/site.js'
 import { isUnderPriceLimit, UNDER_PRICE_SLUG } from '../src/utils/priceCollections.js'
-import { SEASON_SLUGS, hasSeason } from '../src/utils/seasons.js'
+import { ALL_SEASONS_SLUG, SEASON_SLUGS, hasAnySeason, hasSeason } from '../src/utils/seasons.js'
 
 /**
  * @sparticuz/chromium ships the shared libraries Chromium needs (libnss3 and
@@ -146,6 +146,22 @@ const fetchProducts = async (attempts = 4) => {
   }
 }
 
+/**
+ * Whether /style has anything to show. Unlike products, a failure here is not
+ * fatal: the page still works client-side, it just isn't in this sitemap.
+ */
+const hasShoppableLooks = async (products) => {
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/look/list`)
+    const data = await res.json()
+    const ids = new Set(products.map((p) => p._id))
+    return Boolean(data?.success) && data.looks.some((look) => look.products.some((id) => ids.has(id)))
+  } catch (err) {
+    console.warn(`  … could not fetch looks (${err.message}); skipping /style`)
+    return false
+  }
+}
+
 const run = async () => {
   const products = await fetchProducts()
   if (products === null) {
@@ -180,11 +196,16 @@ const run = async () => {
       : []),
     // Season pages follow the same rule: a season nobody has tagged a product
     // for yet would be an empty, noindexed page, so it stays out of the sitemap.
+    ...(products.some(hasAnySeason)
+      ? [{ path: `/collection/${ALL_SEASONS_SLUG}`, changefreq: 'weekly', priority: '0.7' }]
+      : []),
     ...SEASON_SLUGS.filter((slug) => products.some((p) => hasSeason(p, slug))).map((slug) => ({
       path: `/collection/${slug}`,
       changefreq: 'weekly',
       priority: '0.7',
     })),
+    // /collection/sale is deliberately absent: it only has content during a sale.
+    ...((await hasShoppableLooks(products)) ? [{ path: '/style', changefreq: 'weekly', priority: '0.7' }] : []),
     { path: '/about', changefreq: 'monthly', priority: '0.7' },
     { path: '/contact', changefreq: 'monthly', priority: '0.6' },
     { path: '/terms', changefreq: 'yearly', priority: '0.3' },

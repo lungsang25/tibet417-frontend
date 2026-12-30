@@ -20,6 +20,7 @@ import 'react-toastify/dist/ReactToastify.css';
 // request overhead with no bundle-size benefit.
 const Home = lazy(() => import('./pages/Home'))
 const Collection = lazy(() => import('./pages/Collection'))
+const Style = lazy(() => import('./pages/Style'))
 const About = lazy(() => import('./pages/About'))
 const Contact = lazy(() => import('./pages/Contact'))
 const Terms = lazy(() => import('./pages/Terms'))
@@ -122,6 +123,7 @@ const App = () => {
               <Route path='collection' element={<Collection />} />
               {/* Crawlable category URLs. Same component — the param pins the filter. */}
               <Route path='collection/:categorySlug' element={<Collection />} />
+              <Route path='style' element={<Style />} />
               <Route path='about' element={<About />} />
               <Route path='contact' element={<Contact />} />
               <Route path='terms' element={<Terms />} />

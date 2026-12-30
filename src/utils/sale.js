@@ -5,6 +5,9 @@
 // arrives through GET /api/sale/current. All that lives here is turning that
 // into a price.
 
+// /collection/sale — every product in the running sale.
+export const SALE_SLUG = 'sale'
+
 /**
  * Must round exactly like the backend's applySalePercent, or the price shown
  * would not be the price charged: whole cents, half up, done in integer cents

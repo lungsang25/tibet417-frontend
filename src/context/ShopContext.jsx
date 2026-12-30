@@ -55,6 +55,8 @@ const ShopContextProvider = (props) => {
     const [products, setProducts] = useState(() => preloadedProducts() ?? []);
     const [productsLoaded, setProductsLoaded] = useState(() => preloadedProducts() !== null);
     const [sale, setSale] = useState(null);
+    // Settled either way: `sale` alone can't tell "still loading" from "failed".
+    const [saleLoaded, setSaleLoaded] = useState(false);
     const [wishlist, setWishlist] = useState([]);
     const [token, setToken] = useState('')
     const [authChecked, setAuthChecked] = useState(false)
@@ -224,6 +226,8 @@ const ShopContextProvider = (props) => {
             }
         } catch (error) {
             console.log(error)
+        } finally {
+            setSaleLoaded(true)
         }
     }
 
@@ -349,7 +353,7 @@ const ShopContextProvider = (props) => {
 
     const value = {
         products, productsLoaded, currency, delivery_fee,
-        sale, refreshSale: getSaleData, getPriceInfo,
+        sale, saleLoaded, refreshSale: getSaleData, getPriceInfo,
         search, setSearch, showSearch, setShowSearch,
         cartItems, addToCart,setCartItems,
         getCartCount, updateQuantity,

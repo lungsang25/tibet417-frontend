@@ -13,7 +13,8 @@ import FilterChip from '../components/FilterChip';
 import useDebouncedValue from '../hooks/useDebouncedValue';
 import { getProductBadge } from '../utils/productBadges';
 import { isUnderPriceLimit, UNDER_PRICE_SLUG } from '../utils/priceCollections';
-import { SEASON_SLUGS, hasSeason, isSeasonSlug } from '../utils/seasons';
+import { ALL_SEASONS_SLUG, SEASON_SLUGS, hasAnySeason, hasSeason, isSeasonSlug } from '../utils/seasons';
+import { SALE_SLUG } from '../utils/sale';
 
 // Top-level categories get their own crawlable URL (/collection/men). Before
 // this, the entire catalogue lived at a single /collection URL behind
@@ -38,8 +39,12 @@ const Collection = () => {
   const isPriceCollection = slug === UNDER_PRICE_SLUG;
   // Season pages (/collection/winter) are scoped by product.seasons, the same
   // way: page heading and SEO copy, but no pinned category.
-  const isSeasonCollection = isSeasonSlug(slug);
-  const activeCategory = slug && (CATEGORY_VALUES[slug] || isPriceCollection || isSeasonCollection)
+  // /collection/seasons is all of them together.
+  const isAllSeasons = slug === ALL_SEASONS_SLUG;
+  const isSeasonCollection = isAllSeasons || isSeasonSlug(slug);
+  // /collection/sale lists whatever is in the running sale right now.
+  const isSaleCollection = slug === SALE_SLUG;
+  const activeCategory = slug && (CATEGORY_VALUES[slug] || isPriceCollection || isSeasonCollection || isSaleCollection)
     ? {
         value: CATEGORY_VALUES[slug] ?? null,
         heading: t(`categories.${slug}.heading`),
@@ -49,7 +54,11 @@ const Collection = () => {
       }
     : null;
 
-  const { products , productsLoaded , search , setSearch, showSearch, setShowSearch, sale, getPriceInfo } = useContext(ShopContext);
+  const { products , productsLoaded: catalogueLoaded , search , setSearch, showSearch, setShowSearch, sale, saleLoaded, getPriceInfo } = useContext(ShopContext);
+  // The sale page also needs the sale itself, or it would flash "nothing here".
+  const productsLoaded = catalogueLoaded && (!isSaleCollection || saleLoaded);
+  const inSeason = (item) => isAllSeasons ? hasAnySeason(item) : hasSeason(item, slug);
+  const inSale = (item) => Boolean(sale?.active && sale.productIds.has(item._id));
   const [showFilter,setShowFilter] = useState(false);
   const [category,setCategory] = useState([]);
   const [subCategory, setSubCategory] = useState(() => {
@@ -125,7 +134,11 @@ const Collection = () => {
     }
 
     if (isSeasonCollection) {
-      result = result.filter(item => hasSeason(item, slug));
+      result = result.filter(inSeason);
+    }
+
+    if (isSaleCollection) {
+      result = result.filter(inSale);
     }
 
     if (showSearch && debouncedSearch) {
@@ -157,7 +170,7 @@ const Collection = () => {
     }
 
     return result;
-  }, [products, sale, isPriceCollection, isSeasonCollection, slug, category, subCategory, debouncedSearch, showSearch, sortType])
+  }, [products, sale, isPriceCollection, isSeasonCollection, isSaleCollection, slug, category, subCategory, debouncedSearch, showSearch, sortType])
 
   const activeFilterChips = [
     ...(!activeCategory?.value ? category.map(value => ({
@@ -195,7 +208,7 @@ const Collection = () => {
     activeCategory && productsLoaded &&
     !products.some((item) => {
       if (isPriceCollection) return isUnderPriceLimit(item);
-      if (isSeasonCollection) return hasSeason(item, slug);
+      if (isSeasonCollection) return inSeason(item);
       return item.category === activeCategory.value;
     });
 
@@ -226,7 +239,8 @@ const Collection = () => {
         title={activeCategory ? activeCategory.title : t('allProducts.title')}
         description={activeCategory ? activeCategory.description : t('allProducts.description')}
         path={path}
-        noindex={categoryIsEmpty}
+        // The sale page comes and goes with the sale, so it is never indexed.
+        noindex={isSaleCollection || categoryIsEmpty}
         breadcrumb={breadcrumb}
         extraSchemaNodes={itemListNode}
       />
@@ -295,7 +309,7 @@ const Collection = () => {
 
         {isSeasonCollection && (
           <nav aria-label={t('filters.seasonNav')} className='flex flex-wrap gap-2 mb-4'>
-            {SEASON_SLUGS.map(season => (
+            {[ALL_SEASONS_SLUG, ...SEASON_SLUGS].map(season => (
               <NavLink
                 key={season}
                 to={`/collection/${season}`}
@@ -303,7 +317,7 @@ const Collection = () => {
                   `px-3 py-1 text-[11px] uppercase tracking-label border transition-colors duration-300 ${isActive ? 'bg-ink text-paper border-ink' : 'border-line text-stone hover:text-ink hover:border-ink'}`
                 }
               >
-                {t(`categories.${season}.titleWord`)}
+                {season === ALL_SEASONS_SLUG ? t('common:actions.viewAll') : t(`categories.${season}.titleWord`)}
               </NavLink>
             ))}
           </nav>

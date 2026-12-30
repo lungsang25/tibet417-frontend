@@ -2,10 +2,10 @@ import React, { useContext, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ShopContext } from '../context/ShopContext'
 import { LocalizedLink as Link } from '../hooks/useLocalizedNavigation'
-import Title from './Title'
+import SectionHeader from './SectionHeader'
 import OptimizedImage from './OptimizedImage'
 import { getOptimizedImage, getSrcSet } from '../utils/imageUtils'
-import { SEASON_SLUGS, getCurrentSeason, hasSeason } from '../utils/seasons'
+import { ALL_SEASONS_SLUG, SEASON_SLUGS, getCurrentSeason, hasSeason } from '../utils/seasons'
 
 const TILE_SIZES = '(min-width: 1024px) 23vw, 47vw'
 
@@ -33,12 +33,12 @@ const SeasonsSection = () => {
 
   return (
     <section className='py-12 sm:py-16'>
-      <div className='border-b border-line pb-5'>
-        <div className='text-2xl sm:text-3xl'>
-          <Title text1={t('sections.seasons.text1')} text2={t('sections.seasons.text2')} />
-        </div>
-        <p className='max-w-xl text-sm text-stone'>{t('sections.seasons.description')}</p>
-      </div>
+      <SectionHeader
+        text1={t('sections.seasons.text1')}
+        text2={t('sections.seasons.text2')}
+        description={t('sections.seasons.description')}
+        href={`/collection/${ALL_SEASONS_SLUG}`}
+      />
 
       <div className='mt-10 grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-6'>
         {!productsLoaded
